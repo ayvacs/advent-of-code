@@ -3,9 +3,9 @@
     <img src="https://img.shields.io/badge/Total%20Stars_-0-yellow?logo=adventofcode">
     <div>
         <img src="https://img.shields.io/badge/2026_-Work%20in%20Progress-red?logo=python">
-        <img src="https://img.shields.io/badge/day%20📅-1-blue">
-        <img src="https://img.shields.io/badge/stars%20⭐-0-yellow">
-        <img src="https://img.shields.io/badge/days%20completed-0-red">
+        <img src="https://img.shields.io/badge/day%20📅-9-blue">
+        <img src="https://img.shields.io/badge/stars%20⭐-18-yellow">
+        <img src="https://img.shields.io/badge/days%20completed-9-red">
     </div>
 </div>
 
