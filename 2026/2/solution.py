@@ -1,20 +1,37 @@
 from pathlib import Path
+from collections import Counter
 
 
 def solve(input):
     colors = "roygbv"
+    remaining = Counter(input)
     position = 0
     distance = 0
 
-    for instruction in input:
-        target = colors.index(instruction)
-        step = (target - position) % 6
+    while remaining:
+        # find the color that gives the largest distance
+        best_color = None
+        best_step = -1
 
-        if step == 0:
-            step = 6
+        for color in colors:
+            if remaining[color] > 0:
+                target = colors.index(color)
+                step = (target - position) % 6
 
-        distance += step
-        position = target
+                if step == 0:
+                    step = 6
+
+                if step > best_step:
+                    best_step = step
+                    best_color = color
+
+        # use that instruction
+        distance += best_step
+        position = colors.index(best_color)
+        remaining[best_color] -= 1
+
+        if remaining[best_color] == 0:
+            del remaining[best_color]
 
     return distance
 
