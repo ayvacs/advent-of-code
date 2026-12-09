@@ -5,20 +5,38 @@ def solve(input):
     grid = input.splitlines()
     height = len(grid)
     width = len(grid[0])
+    trees = { (x, y) for y in range(height) for x in range(width) if grid[y][x] == "#" }
 
     squares = 0
-    for top in range(height):
-        for bottom in range(top + 1, height):
-            side = bottom - top
+    for x, y in trees:
+        for dx in range(-width, width):
+            for dy in range(-height, height):
 
-            for left in range(width - side):
-                right = left + side
+                if dx == 0 and dy == 0:
+                    continue
 
-                if (grid[top][left] == "#"
-                    and grid[top][right] == "#"
-                    and grid[bottom][left] == "#"
-                    and grid[bottom][right] == "#"):
-                    squares += 1
+                # check both rotation directions.
+                for sign in (1, -1):
+                    vx = -dy * sign
+                    vy = dx * sign
+
+                    # avoid duplicate side-vector orderings.
+                    if (dx, dy) >= (vx, vy):
+                        continue
+
+                    corners = (
+                        (x, y),
+                        (x + dx, y + dy),
+                        (x + vx, y + vy),
+                        (x + dx + vx, y + dy + vy)
+                    )
+
+                    # count each square from one corner only.
+                    if (x, y) != min(corners):
+                        continue
+
+                    if all(corner in trees for corner in corners):
+                        squares += 1
 
     return squares
 
