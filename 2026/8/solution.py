@@ -1,5 +1,6 @@
 from pathlib import Path
 from parse import parse
+from math import isqrt
 
 
 values = {}
@@ -11,24 +12,23 @@ def populate_values(lines):
             values[key] = val
 
 
-def recurse(N=1, key=None):    
-    if key is None:
-        key = values["Seed"]
+def char_at(seed, index):
+    seed_length = len(seed)
 
-    start = values["Password start"]
-    length = values["Password length"]
+    while index >= seed_length:
+        x = index - seed_length
+        N = (isqrt(1 + 8 * x) - 1) // 2 + 1
+        previous_length = seed_length + N * (N - 1) // 2
+        offset = index - previous_length
+        index = 2 * N - 2 - offset
 
-    if len(key) >= start + length:
-        return key[start-1:start-1+length]
-
-    letters = key[N-1:N-1+N]
-    key += letters[::-1]
-
-    return recurse(N+1, key)
-
+    return seed[index]
 
 
 input_file = Path(__file__).resolve().parent / "input.txt"
 lines = input_file.read_text(encoding="utf-8").splitlines()
 populate_values(lines)
-print(recurse())
+seed = values["Seed"]
+start = values["Password start"] + 100000000000000
+length = values["Password length"]
+print("".join(char_at(seed, i) for i in range(start - 1, start - 1 + length)))
