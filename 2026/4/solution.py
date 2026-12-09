@@ -28,5 +28,4 @@ def run(barcode):
 
 input = Path(__file__).resolve().parent / "input.txt"
 barcodes = [ line.strip() for line in input.read_text().splitlines() if line.strip() ]
-answer = sum(run(b) for b in barcodes)
-print(answer)
+print(run("".join(barcodes)))
