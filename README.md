@@ -1,8 +1,11 @@
 <div align="center">
     <h1>Advent of Code</h1>
-    <img alt="Static Badge" src="https://img.shields.io/badge/Total%20Stars_-0-yellow?logo=adventofcode">
+    <img src="https://img.shields.io/badge/Total%20Stars_-0-yellow?logo=adventofcode">
     <div>
-        <img alt="Static Badge" src="https://img.shields.io/badge/2026_-Work%20in%20Progress-red?logo=python">
+        <img src="https://img.shields.io/badge/2026_-Work%20in%20Progress-red?logo=python">
+        <img src="https://img.shields.io/badge/day%20📅-1-blue">
+        <img src="https://img.shields.io/badge/stars%20⭐-0-yellow">
+        <img src="https://img.shields.io/badge/days%20completed-0-red">
     </div>
 </div>
 
