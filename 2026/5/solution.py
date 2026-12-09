@@ -1,35 +1,41 @@
 from pathlib import Path
+from collections import deque
+import re
+
+MAX_VALUE = 9999
 
 def butt(value, button):
     if button == "oct":
-        return int(oct(value)[2:])
-    if button == "bksp":
-        return value // 10
-    if button.startswith("*"):
-        return value * int(button[1:])
-    if button.startswith("/"):
-        return value // int(button[1:])
-    if "->" in button:
+        result = int(oct(value)[2:] or "0")
+    elif button == "bksp":
+        result = value // 10
+    elif button.startswith("*"):
+        result = value * int(button[1:])
+    elif button.startswith("/"):
+        result = value // int(button[1:])
+    elif "->" in button:
         a, b = map(int, button.split("->"))
-        return int(str(value).replace(str(a), str(b)))
-    digit = int(button)
-    if value == 0:
-        return digit
-    return value * 10 + digit
+        result = int(str(value).replace(str(a), str(b)))
+    else:
+        digit = int(button)
+        result = int(str(value) + str(digit)) if value else digit
+    return result if result <= MAX_VALUE else value
 
 
 def solve(data):
-    buttons = data.replace("[", "").replace("]", "").split()
+    buttons = re.findall(r"\[([^\]]+)\]", data)
     reachable = {0}
+    queue = deque([0])
 
-    for _ in range(3):
-        new_values = set(reachable)
+    while queue:
+        value = queue.popleft()
 
-        for value in reachable:
-            for button in buttons:
-                new_values.add(butt(value, button))
+        for button in buttons:
+            new_value = butt(value, button)
 
-        reachable = new_values
+            if new_value not in reachable:
+                reachable.add(new_value)
+                queue.append(new_value)
 
     return sum(reachable)
 
