@@ -1,54 +1,61 @@
 import re
 from pathlib import Path
 
-pi_index = 2026
 pattern = re.compile(
-    r"^\s*(?:"
-    r"(?P<add>acc\s*=\s*acc\s*\+\s*.+?)"
-    r"|"
-    r"(?P<subtract>acc\s*=\s*.+?\s*-\s*acc)"
-    r")"
-    r"(?:\s+if\s+acc\s*(?P<comparison>[<>])\s*(?P<limit>.+))?"
-    r"\s*$"
+    r"acc\s*=\s*(?:acc\s*\+\s*(-?\d+)|(-?\d+)\s*-\s*acc)"
+    r"(?:\s+if\s+acc\s*([<>])\s*(-?\d+))?"
 )
 
 
 def matches(line):
-    m = pattern.match(line)
+    m = pattern.fullmatch(line.strip())
     if not m:
         return None
 
-    return {
-        "add": m.group("add"),
-        "subtract": m.group("subtract"),
-        "comparison": m.group("comparison"),
-        "limit": m.group("limit"),
-    }
+    add, sub, cmp, limit = m.groups()
+    return int(add or 0), int(sub) if sub else None, cmp, int(limit or 0)
 
 
-def run(acc, text):
-    mat = matches(text)
+def reverse(intervals, instruction):
+    add, sub, cmp, limit = instruction
+    result = []
 
-    if mat["comparison"] == "<" and not acc < int(mat["limit"]):
-        return acc
-    if mat["comparison"] == ">" and not acc > int(mat["limit"]):
-        return acc
+    for lo, hi in intervals:
+        a, b = (lo - add, hi - add) if sub is None else (sub - hi, sub - lo)
 
-    if mat["add"]:
-        x = int(re.search(r"\+\s*(-?\d+)", mat["add"]).group(1))
-        acc += x
-    elif mat["subtract"]:
-        x = int(re.search(r"=\s*(-?\d+)\s+-\s+acc", mat["subtract"]).group(1))
-        acc = x - acc
+        if cmp == "<":
+            b = min(b, limit - 1)
+            if a <= b: result.append((a, b))
+            a = max(lo, limit)
+            if a <= hi: result.append((a, hi))
 
-    return acc
+        elif cmp == ">":
+            a = max(a, limit + 1)
+            if a <= b: result.append((a, b))
+            b = min(hi, limit)
+            if lo <= b: result.append((lo, b))
+
+        else:
+            result.append((a, b))
+
+    result.sort()
+    merged = []
+
+    for lo, hi in result:
+        if merged and lo <= merged[-1][1] + 1:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], hi))
+        else:
+            merged.append((lo, hi))
+
+    return merged
 
 
-input_file = Path(__file__).resolve().parent / "input.txt"
-texts = input_file.read_text(encoding="utf-8").splitlines()
+path = Path(__file__).resolve().parent / "input.txt"
+instructions = [matches(line) for line in path.read_text().splitlines()]
 
-acc = pi_index
-for text in texts:
-    acc = run(acc, text)
+intervals = [(2026, 2026)]
 
-print(acc)
+for instruction in reversed(instructions):
+    intervals = reverse(intervals, instruction)
+
+print(sum(hi - lo + 1 for lo, hi in intervals))
