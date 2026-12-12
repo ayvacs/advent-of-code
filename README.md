@@ -21,3 +21,14 @@ Solutions are added as I work through each year's challenges. The repository wil
 ## About Advent of Code
 
 [Advent of Code](https://adventofcode.com/) is an annual Advent calendar of small programming puzzles that can be solved using any programming language. Each day introduces a new problem, typically consisting of two parts, with the second part unlocking after completing the first.
+
+## How I test my solutions
+
+I use [pyenv](https://github.com/pyenv/pyenv) to manage Python version management. Make sure it is on your system PATH as the default `python`, `python3`, `pip`, and `pip3`.
+
+pyenv will automatically use the necessary version without you having to do any work, even if it is not installed:
+
+<img
+    src="assets/pyenv.png">
+
+However, it's probably easiest for you to use VSCode's built-in **"Run Python"** feature, as I do.
