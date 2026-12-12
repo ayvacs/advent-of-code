@@ -1,8 +1,14 @@
 <div align="center">
     <h1>Advent of Code</h1>
-    <img alt="Static Badge" src="https://img.shields.io/badge/Total%20Stars_-0-yellow?logo=adventofcode">
+    <!-- Grab total from the header of the AOC main page -->
+    <img
+        alt="Static Badge"
+        src="https://img.shields.io/badge/Total%20Stars_-24-yellow?logo=adventofcode">
     <div>
-        <img alt="Static Badge" src="https://img.shields.io/badge/2026_-Work%20in%20Progress-red?logo=python">
+        <!-- 2026 -->
+        <img
+            alt="Static Badge"
+            src="https://img.shields.io/badge/2026-24%2F24_stars-green?logo=python">
     </div>
 </div><br>
 
