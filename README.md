@@ -2,12 +2,12 @@
     <h1>Advent of Code</h1>
     <!-- Grab total from the header of the AOC main page -->
     <img
-        alt="Static Badge"
+        alt="Badge reading 'Total Stars: 24'"
         src="https://img.shields.io/badge/Total%20Stars_-24-yellow?logo=adventofcode">
     <div>
         <!-- 2026 -->
         <img
-            alt="Static Badge"
+            alt="Badge reading 'Python, 2026: 24/24 stars'"
             src="https://img.shields.io/badge/2026-24%2F24_stars-green?logo=python">
     </div>
 </div><br>
@@ -29,6 +29,7 @@ I use [pyenv](https://github.com/pyenv/pyenv) to manage Python version managemen
 pyenv will automatically use the necessary version without you having to do any work, even if it is not installed:
 
 <img
+    alt="Screenshot showing pyenv usage"
     src="assets/pyenv.png">
 
 However, it's probably easiest for you to use VSCode's built-in **"Run Python"** feature, as I do.
